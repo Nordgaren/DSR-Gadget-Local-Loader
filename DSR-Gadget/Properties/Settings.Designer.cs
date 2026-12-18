@@ -370,7 +370,22 @@ namespace DSR_Gadget.Properties {
                 this["RestoreState"] = value;
             }
         }
-        
+
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("True")]
+        public bool RestoreCam
+        {
+            get
+            {
+                return ((bool)(this["RestoreCam"]));
+            }
+            set
+            {
+                this["RestoreCam"] = value;
+            }
+        }
+
         [global::System.Configuration.UserScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         [global::System.Configuration.DefaultSettingValueAttribute("False")]
@@ -586,7 +601,22 @@ namespace DSR_Gadget.Properties {
                 this["MaxChecked"] = value;
             }
         }
-        
+
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("True")]
+        public bool CamChecked
+        {
+            get
+            {
+                return ((bool)(this["CamChecked"]));
+            }
+            set
+            {
+                this["CamChecked"] = value;
+            }
+        }
+
         [global::System.Configuration.UserScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         [global::System.Configuration.DefaultSettingValueAttribute("True")]

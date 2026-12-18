@@ -18,6 +18,7 @@ namespace DSR_Gadget
         {
             cbxRestoreState.Checked = settings.RestoreState;
             cbxQuickSelectBonfire.Checked = settings.QuickSelectbonfireChecked;
+            cbxRestoreCam.Checked = settings.CamChecked;
 
             Positions = SavedPos.GetSavedPositions();
             UpdatePositions();
@@ -56,6 +57,7 @@ namespace DSR_Gadget
         private void savePlayer()
         {
             settings.RestoreState = cbxRestoreState.Checked;
+            settings.CamChecked = cbxRestoreCam.Checked;
             settings.AnimSpeed = nudSpeed.Value;
             settings.QuickSelectbonfireChecked = cbxQuickSelectBonfire.Checked;
         }
@@ -323,16 +325,19 @@ namespace DSR_Gadget
 
             if (playerState.Set)
             {
-                // Two frames for safety, wait until after warp
-                System.Threading.Thread.Sleep(1000 / 15);
-                Hook.UndumpFollowCam(playerState.FollowCam);
-
                 if (cbxRestoreState.Checked)
                 {
                     nudHealth.Value = playerState.HP;
                     nudStamina.Value = playerState.Stamina;
                     cbxDeathCam.Checked = playerState.DeathCam;
                     Hook.EquipMagicData = playerState.EquipMagicData;
+                }
+
+                if (cbxRestoreCam.Checked)
+                {
+                    // Two frames for safety, wait until after warp
+                    System.Threading.Thread.Sleep(1000 / 15);
+                    Hook.UndumpFollowCam(playerState.FollowCam);
                 }
             }
         }
